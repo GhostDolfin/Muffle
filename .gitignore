@@ -1,0 +1,7 @@
+node_modules/
+test/screenshots/
+_metadata/
+*.zip
+dist/
+test/qa-results.json
+test/perf-results.json

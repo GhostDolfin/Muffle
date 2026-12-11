@@ -1,0 +1,12 @@
+{
+  "ads": {
+    "title": "Ads",
+    "rules": 116,
+    "selectors": 33
+  },
+  "trackers": {
+    "title": "Trackers",
+    "rules": 70,
+    "selectors": 0
+  }
+}

@@ -1,0 +1,88 @@
+[Adblock Plus 2.0]
+! Title: Trackers
+! Description: Muffle's built-in tracker list: analytics, session recording and ad pixels.
+! It is compiled into rules/trackers.json by `node tools/build.mjs`.
+! $third-party means "only when another site loads it", so e.g. hotjar.com itself still works.
+
+! ---- Google ----
+! Some pages wait for analytics callbacks before a button or link does anything.
+! These scripts are swapped for harmless stand-ins (src/surrogates) so those pages keep working.
+||google-analytics.com/analytics.js$script,redirect=google-analytics_analytics.js
+||googletagmanager.com/gtm.js$script,redirect=googletagmanager_gtm.js
+||googletagmanager.com/gtag/js$script,redirect=googletagmanager_gtm.js
+||google-analytics.com^$third-party
+||analytics.google.com^$third-party
+||googletagmanager.com^$third-party
+
+! ---- Session recording and heatmaps ----
+||hotjar.com^$third-party
+||hotjar.io^$third-party
+||mouseflow.com^$third-party
+||fullstory.com^$third-party
+||clarity.ms^$third-party
+||luckyorange.com^$third-party
+||luckyorange.net^$third-party
+||crazyegg.com^$third-party
+||inspectlet.com^$third-party
+||smartlook.com^$third-party
+
+! ---- Analytics ----
+||mixpanel.com^$third-party
+||mxpnl.com^$third-party
+||segment.io^$third-party
+||cdn.segment.com^$third-party
+||amplitude.com^$third-party
+||heapanalytics.com^$third-party
+||nr-data.net^$third-party
+||js-agent.newrelic.com^$third-party
+||chartbeat.com^$third-party
+||chartbeat.net^$third-party
+||parsely.com^$third-party
+||scorecardresearch.com^$third-party
+||quantserve.com^$third-party
+||quantcount.com^$third-party
+||statcounter.com^$third-party
+||histats.com^$third-party
+||getclicky.com^$third-party
+||woopra.com^$third-party
+||hs-analytics.net^$third-party
+||track.hubspot.com^$third-party
+||munchkin.marketo.net^$third-party
+||pi.pardot.com^$third-party
+||mc.yandex.ru^$third-party
+||mc.yandex.com^$third-party
+||hm.baidu.com^$third-party
+||cnzz.com^$third-party
+||2o7.net^$third-party
+||ml314.com^$third-party
+
+! ---- Data brokers and cross-site identity ----
+||bluekai.com^$third-party
+||krxd.net^$third-party
+||demdex.net^$third-party
+||exelator.com^$third-party
+||crwdcntrl.net^$third-party
+||rlcdn.com^$third-party
+||agkn.com^$third-party
+||tapad.com^$third-party
+||adsymptotic.com^$third-party
+||eyeota.net^$third-party
+||everesttech.net^$third-party
+
+! ---- Social and ad pixels ----
+! Only the tracking parts: "Log in with…" buttons and embeds keep working.
+||connect.facebook.net/*/fbevents.js$third-party
+||connect.facebook.net/signals/$third-party
+||facebook.com/tr^$third-party
+||bat.bing.com^$third-party
+||analytics.tiktok.com^$third-party
+||ct.pinterest.com^$third-party
+||s.pinimg.com/ct/$third-party
+||static.ads-twitter.com^$third-party
+||analytics.twitter.com^$third-party
+||t.co/i/adsct$third-party
+||snap.licdn.com/li.lms-analytics/$third-party
+||sc-static.net/scevent.min.js$third-party
+||tr.snapchat.com^$third-party
+||alb.reddit.com^$third-party
+||redditstatic.com/ads/$third-party

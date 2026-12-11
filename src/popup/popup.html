@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Muffle</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <span class="brand"><span class="mark" aria-hidden="true"></span>Muffle</span>
+      <button class="icon-button" id="open-settings" type="button" title="Settings" aria-label="Settings">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M3 4.5h12M3 9h12M3 13.5h12" opacity="0.45" />
+          </g>
+          <g fill="currentColor">
+            <circle cx="6" cy="4.5" r="2" />
+            <circle cx="12" cy="9" r="2" />
+            <circle cx="8" cy="13.5" r="2" />
+          </g>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="site" id="site" hidden>
+        <h1 class="host" id="host"></h1>
+        <div class="switch-row">
+          <span class="switch-label" id="switch-label">Blocking ads on this site</span>
+          <button class="switch" id="toggle" type="button" role="switch" aria-checked="true" aria-labelledby="switch-label">
+            <span class="knob"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="report" id="report" aria-live="polite" hidden>
+        <p class="summary" id="summary"></p>
+        <ul class="sources" id="sources"></ul>
+        <p class="more" id="more" hidden></p>
+      </section>
+
+      <p class="note" id="note" role="status" hidden></p>
+    </main>
+
+    <footer class="bottom" id="actions" hidden>
+      <button class="button" id="pick" type="button">Hide something on this page</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

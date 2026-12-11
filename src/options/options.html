@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Muffle settings</title>
+    <link rel="icon" href="../../icons/icon-32.png" />
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-head">
+        <h1><span class="mark" aria-hidden="true"></span>Muffle settings</h1>
+        <p class="version" id="version"></p>
+      </header>
+
+      <main>
+        <section class="setting" aria-labelledby="h-builtin">
+          <div class="setting-intro">
+            <h2 id="h-builtin">Built-in blocking</h2>
+            <p>Comes with Muffle and works offline.</p>
+          </div>
+          <ul class="rows" id="rulesets"></ul>
+        </section>
+
+        <section class="setting" aria-labelledby="h-lists">
+          <div class="setting-intro">
+            <h2 id="h-lists">Filter lists</h2>
+            <p>Lists kept by the ad-blocking community. They catch far more than the built-in ones, and Muffle keeps them up to date.</p>
+          </div>
+          <div>
+            <ul class="rows" id="lists"></ul>
+            <details class="regional" id="regional" hidden>
+              <summary>Regional lists <span class="regional-count" id="regional-count"></span></summary>
+              <p class="regional-note">
+                Ads on sites in other languages. Muffle switched on the ones for your browser’s languages when it was installed.
+                Each list you add takes some of the browser’s rule limit, so turn on only the languages you read.
+              </p>
+              <ul class="rows" id="regional-lists"></ul>
+            </details>
+            <div class="capacity" id="capacity"></div>
+            <div class="list-tools">
+              <button class="button" id="update-all" type="button">Update all lists now</button>
+            </div>
+            <form class="inline-form" id="add-list" novalidate>
+              <label for="list-url">Add a list by its address</label>
+              <div class="field-row">
+                <input id="list-url" type="url" placeholder="https://example.com/filters.txt" autocomplete="off" />
+                <button class="button" type="submit">Add list</button>
+              </div>
+              <p class="form-error" id="add-list-error" role="alert" hidden></p>
+            </form>
+          </div>
+        </section>
+
+        <section class="setting" aria-labelledby="h-mine">
+          <div class="setting-intro">
+            <h2 id="h-mine">My filters</h2>
+            <p>Your own rules, one per line. Things you hide with “Hide something on this page” are saved here too.</p>
+          </div>
+          <div>
+            <textarea id="my-filters" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="h-mine"
+              placeholder="||ads.example.com^&#10;example.com##.sponsored-box"></textarea>
+            <div class="field-row save-row">
+              <button class="button primary" id="save-filters" type="button" disabled>Save filters</button>
+              <span class="status" id="save-status" role="status"></span>
+            </div>
+            <ul class="problems" id="problems"></ul>
+            <details class="syntax">
+              <summary>How to write a filter</summary>
+              <dl>
+                <dt>||ads.example.com^</dt>
+                <dd>Block a domain and everything under it</dd>
+                <dt>||example.com/promo/*</dt>
+                <dd>Block addresses that match a pattern (* matches anything)</dd>
+                <dt>||example.com^$third-party</dt>
+                <dd>Block it only when another site loads it</dd>
+                <dt>@@||example.com/player.js</dt>
+                <dd>Allow something that another filter blocks</dd>
+                <dt>example.com##.sidebar-ad</dt>
+                <dd>Hide matching elements on one site (any CSS selector)</dd>
+                <dt>##.sponsored-post</dt>
+                <dd>Hide matching elements on every site</dd>
+                <dt>! a note to yourself</dt>
+                <dd>Lines starting with ! are ignored</dd>
+              </dl>
+            </details>
+          </div>
+        </section>
+
+        <section class="setting" aria-labelledby="h-paused">
+          <div class="setting-intro">
+            <h2 id="h-paused">Paused sites</h2>
+            <p>Everything loads normally on these sites. You can also pause a site from the toolbar button.</p>
+          </div>
+          <div>
+            <ul class="sites" id="paused"></ul>
+            <form class="inline-form" id="add-paused" novalidate>
+              <label for="paused-site">Pause another site</label>
+              <div class="field-row">
+                <input id="paused-site" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false" />
+                <button class="button" type="submit">Pause site</button>
+              </div>
+              <p class="form-error" id="paused-error" role="alert" hidden></p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-foot">
+        <p>
+          Muffle asks the browser to cancel requests to ad and tracking servers before they are sent, then hides the empty
+          ad slots left on the page. It keeps no record of the pages you visit; the only things it downloads are the filter
+          lists you switch on, straight from the people who maintain them.
+        </p>
+      </footer>
+    </div>
+
+    <p class="toast" id="toast" role="alert" hidden></p>
+    <script src="options.js"></script>
+  </body>
+</html>

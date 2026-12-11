@@ -1,0 +1,177 @@
+[Adblock Plus 2.0]
+! Title: Ads
+! Description: Muffle's built-in ad list: the big ad networks, exchanges and ad slots.
+! It is compiled into rules/ads.json and rules/ads.cosmetic.json by `node tools/build.mjs`.
+! Syntax is the usual Adblock Plus one: ||domain^ blocks a domain, ##selector hides elements.
+! Top-level pages are never blocked, so you can still visit these sites directly.
+
+! ---- Google ----
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||googletagservices.com^
+||adservice.google.com^
+||adtrafficquality.google^
+||2mdn.net^
+
+! ---- Amazon, Microsoft (Xandr) ----
+||amazon-adsystem.com^
+||adnxs.com^
+||adnxs-simple.com^
+
+! ---- Ad exchanges and SSPs ----
+||rubiconproject.com^
+||pubmatic.com^
+||openx.net^
+||casalemedia.com^
+||indexww.com^
+||criteo.com^
+||criteo.net^
+||adsrvr.org^
+||3lift.com^
+||sharethrough.com^
+||bidswitch.net^
+||smartadserver.com^
+||adform.net^
+||teads.tv^
+||yieldmo.com^
+||lijit.com^
+||sovrn.com^
+||33across.com^
+||gumgum.com^
+||media.net^
+||contextweb.com^
+||rhythmone.com^
+||improvedigital.com^
+||360yield.com^
+||yieldlab.net^
+||adscale.de^
+||richaudience.com^
+||onetag-sys.com^
+||adkernel.com^
+||e-planning.net^
+||seedtag.com^
+||kargo.com^
+||undertone.com^
+||smaato.net^
+||admixer.net^
+||adition.com^
+||serving-sys.com^
+||flashtalking.com^
+||mathtag.com^
+||bidr.io^
+||simpli.fi^
+||ipredictive.com^
+||zemanta.com^
+||adroll.com^
+||advertising.com^
+||ads.yahoo.com^
+||conversantmedia.com^
+||dotomi.com^
+||adzerk.net^
+||ads.linkedin.com^
+
+! ---- Video ads ----
+||springserve.com^
+||spotxchange.com^
+||spotx.tv^
+||tremorhub.com^
+||stickyadstv.com^
+||unrulymedia.com^
+||connatix.com^
+||primis.tech^
+||vidazoo.com^
+||aniview.com^
+||adtelligent.com^
+
+! ---- "Recommended for you" sponsored content ----
+||taboola.com^
+||outbrain.com^
+||outbrainimg.com^
+||revcontent.com^
+||mgid.com^
+||zergnet.com^
+||plista.com^
+||ligatus.com^
+||ntv.io^
+||postrelease.com^
+||adskeeper.com^
+||adskeeper.co.uk^
+
+! ---- Ad managers that publishers embed ----
+||adthrive.com^
+||mediavine.com^
+||pub.network^
+||snigelweb.com^
+||adpushup.com^
+||setupad.net^
+
+! ---- Ads on developer sites ----
+||carbonads.com^
+||carbonads.net^
+||buysellads.com^
+||buysellads.net^
+||ethicalads.io^
+
+! ---- Ad verification ----
+||adsafeprotected.com^
+||moatads.com^
+||doubleverify.com^
+
+! ---- Pop-under and aggressive networks ----
+||popads.net^
+||popcash.net^
+||propellerads.com^
+||adsterra.com^
+||exoclick.com^
+||exosrv.com^
+||juicyads.com^
+||trafficjunky.net^
+||hilltopads.net^
+||clickadu.com^
+||adcash.com^
+||onclickads.net^
+||a-ads.com^
+||coinzilla.io^
+||bitmedia.io^
+
+! ---- Regional ----
+||yandexadexchange.net^
+||an.yandex.ru^
+||adfox.ru^
+||adriver.ru^
+
+! ---- Ad slots left behind on pages (hidden with CSS) ----
+##ins.adsbygoogle
+##[id^="google_ads_iframe_"]
+##[id^="div-gpt-ad"]
+##div[data-google-query-id]
+##iframe[id^="google_ads_"]
+##iframe[src*="googlesyndication.com"]
+##iframe[src*="doubleclick.net"]
+##iframe[src*="amazon-adsystem.com"]
+##a[href^="https://ad.doubleclick.net/"]
+##a[href^="https://adclick.g.doubleclick.net/"]
+##a[href^="https://www.googleadservices.com/pagead/aclk"]
+##amp-ad
+##amp-embed[type="taboola"]
+##amp-embed[type="outbrain"]
+##[id^="taboola-"]
+##.trc_related_container
+##.OUTBRAIN
+##[id^="ezoic-pub-ad-placeholder-"]
+##.ezoic-ad
+##.adthrive-ad
+##div[id^="AdThrive_"]
+##.mv-ad-box
+##[id^="bsa-zone_"]
+###carbonads
+##[data-ea-publisher]
+##[aria-label="Advertisement"]
+##.advertisement
+##.ad-banner
+##.banner-ad
+##.ad-slot
+##.ad-unit
+##.ad-container
+##.ad-placeholder
